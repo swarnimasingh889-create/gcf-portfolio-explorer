@@ -1,0 +1,4 @@
+comparison,test,statistic,p_value,groups_tested
+theme,Kruskal-Wallis,49.47668926275423,1.8041532922427147e-11,3
+sector_or_bm,Kruskal-Wallis,43.48204478406777,0.08477087006844637,33
+modality,Kruskal-Wallis,110.63978151673778,7.096117311755475e-26,2
