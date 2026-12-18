@@ -6,6 +6,7 @@ seaborn
 scipy
 statsmodels
 plotly
+streamlit
 jupyter
 ipykernel
 scikit-learn
