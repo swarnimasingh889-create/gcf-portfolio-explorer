@@ -100,7 +100,7 @@ fig_theme = px.bar(
     }
 )
 
-st.plotly_chart(fig_theme, use_container_width=True)
+st.plotly_chart(fig_theme, width="stretch")
 
 # Modality analysis
 st.subheader("Financing by modality")
@@ -121,7 +121,32 @@ fig_modality = px.bar(
     title="Total financing by modality"
 )
 
-st.plotly_chart(fig_modality, use_container_width=True)
+st.plotly_chart(fig_theme, width="stretch")
+
+# Regional analysis
+st.subheader("Regional financing comparison")
+
+regional_data = (
+    countries.groupby("region", as_index=False)
+    .agg(
+        total_financing=("fa_financing", "sum"),
+        country_count=("country_name", "nunique")
+    )
+)
+
+fig_region = px.bar(
+    regional_data,
+    x="region",
+    y="total_financing",
+    color="region",
+    title="Funded-activity financing by region",
+    labels={
+        "region": "Region",
+        "total_financing": "Financing"
+    }
+)
+
+st.plotly_chart(fig_theme, width="stretch")
 
 # Country analysis
 st.subheader("Geographical distribution")
@@ -145,12 +170,12 @@ fig_country = px.bar(
 
 fig_country.update_layout(yaxis={"categoryorder": "total ascending"})
 
-st.plotly_chart(fig_country, use_container_width=True)
+st.plotly_chart(fig_theme, width="stretch")
 
 # Data table
 st.subheader("Filtered project records")
 
-st.dataframe(filtered, use_container_width=True)
+st.plotly_chart(fig_theme, width="stretch")
 
 st.caption(
     "Source: GCF Open Data Library. "
