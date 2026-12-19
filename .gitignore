@@ -16,3 +16,10 @@ data/processed/*
 # Raw data
 data/raw/*
 !data/raw/.gitkeep.vscode/
+
+# Keep the cleaned datasets required by the dashboard
+!data/processed/projects_cleaned.csv
+!data/processed/countries_cleaned.csv
+
+# Ignore local VS Code settings
+.vscode/
