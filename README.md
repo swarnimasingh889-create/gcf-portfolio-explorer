@@ -1,197 +1,162 @@
-🌍 GCF Climate Finance Portfolio Explorer
+# GCF Climate Finance Portfolio Explorer
 
-An interactive data analytics project exploring the Green Climate Fund's funded-activity portfolio.
+An independent, reproducible analysis of the Green Climate Fund's (GCF) approved funded-activity portfolio, with an interactive Streamlit dashboard.
 
-""Python" (https://img.shields.io/badge/Python-3.10%2B-blue)" (https://www.python.org/)
-""Streamlit" (https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)" (https://streamlit.io/)
-""Pandas" (https://img.shields.io/badge/Data-Pandas-150458)" (https://pandas.pydata.org/)
-""Status" (https://img.shields.io/badge/Project-Completed-success)"
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)
+![Pandas](https://img.shields.io/badge/Data-Pandas-150458)
+![Status](https://img.shields.io/badge/Project-Completed-success)
+
+> **Scope note.** This is an independent analysis of public portfolio data. It is not an official GCF evaluation. It describes how *approved* financing is distributed. It does not measure climate impact, project effectiveness or disbursement.
+
+**Live dashboard:** [add link once deployed]
 
 ---
 
-📌 Project Overview
+## Questions this project answers
 
-Climate finance plays an important role in helping developing countries address climate change. Understanding how funding is distributed across climate themes, countries, regions and financing modalities can provide valuable insights into the structure of climate finance portfolios.
+1. How is approved GCF financing distributed across climate themes, approval modalities and public or private sector?
+2. Which regions and countries hold the largest shares of approved financing?
+3. Are differences in project financing between groups larger than chance would produce, and how large are they?
+4. What can and cannot be concluded from the public data?
 
-The GCF Climate Finance Portfolio Explorer is an independent data analytics project that examines publicly available data from the Green Climate Fund (GCF) Open Data Library.
+## Dashboard
 
-Using Python, statistical analysis and interactive visualisation, the project explores portfolio financing patterns and presents key findings through a Streamlit dashboard.
+| Portfolio overview | Financing by climate theme |
+|---|---|
+| ![Portfolio overview](images/portfolio-overview.png) | ![Financing by theme](images/climate-theme-analysis.png) |
 
-«Disclaimer: This is an independent analysis of publicly available portfolio data. It is not an official GCF evaluation and does not measure the climate impact or effectiveness of funded projects.»
+| Regional distribution | Top 10 countries |
+|---|---|
+| ![Regional distribution](images/regional-distribution.png) | ![Top 10 countries](images/top-10-countries.png) |
 
-🎯 Project Objectives
+**How the filters work.** The theme and modality filters change the overview figures, the theme and modality charts and the project table. The regional and country charts use GCF's country-level file, which has no theme or modality field, so they always show the full portfolio. The statistical tests also use the full portfolio.
 
-- Examine the distribution of GCF financing across climate themes.
-- Compare financing across funding modalities.
-- Analyse country-level and regional financing patterns.
-- Investigate differences in financing distributions using non-parametric statistical tests.
-- Build an interactive dashboard to communicate portfolio insights.
+## Data
 
-📊 Dashboard Preview
+Source: [GCF Open Data Library](https://data.greenclimate.fund/). Exports downloaded on **17 December 2026**. All financing figures are in US dollars and refer to GCF's own financing (`FA Financing`), not co-financing.
 
-1. Portfolio Overview
+| Dataset | Rows | Used for |
+|---|---|---|
+| Funded activities | 379 | Portfolio analysis, statistical tests, dashboard |
+| Countries | 155 | Country and regional totals, GCF region labels |
+| Entities | 193 | Cleaned and saved; not used in the dashboard |
+| Readiness activities | 937 | Cleaned and saved; not used in the dashboard (a separate programme) |
 
-An overview of the funded-activity portfolio, including the number of activities, total financing, average financing and median financing.
+**What the public exports do not contain:** project-level disbursement amounts, disbursement dates, implementation dates or financial instrument. The project therefore analyses *approved* financing, not money paid out.
 
-"Portfolio Overview" (images/portfolio-overview.png)
+## Data preparation and decisions
 
-2. Financing by Climate Theme
+| Decision | Reason |
+|---|---|
+| Column names standardised to snake_case; text trimmed; blank strings treated as missing | Consistent names and no hidden blanks |
+| Exact duplicate rows removed for projects, entities and countries (none were found) | Each row there is a unique record |
+| In the readiness file, 3 identical-looking rows are **flagged, not removed** (`is_exact_duplicate_row`) | They look like separate line items (same partner, amount and date for one country), so deleting them could lose real records. They are listed in `reports/duplicate_rows_readiness.csv` |
+| Missing values reported per column (`reports/missing_values_by_column.csv`) | Projects and countries have none; entities have 142 and readiness 434, mostly optional fields |
+| Funded-activity totals checked between files | Projects and countries files both total USD 22,004,175,947 |
+| Medians and rank-based tests | Financing is strongly right-skewed (mean USD 58.1 M, median USD 34.0 M) |
+| Country-level regional totals come from the Countries file | GCF attributes multi-country projects to individual countries there, so regional totals differ from regional totals built from whole projects |
 
-Explores how recorded financing is distributed across adaptation, cross-cutting and mitigation activities.
+## Key findings
 
-"Financing by Climate Theme" (images/climate-theme-analysis.png)
+The portfolio contains **379 funded activities** with **USD 22.00 billion** of approved GCF financing.
 
-3. Geographical Distribution
+| Finding | Evidence |
+|---|---|
+| A few large projects pull the mean far above the median | Mean USD 58.1 M, median USD 34.0 M |
+| Cross-cutting projects have the largest total, but mitigation projects are the largest individually | Totals: cross-cutting USD 9.67 bn, adaptation 6.27 bn, mitigation 6.06 bn. Medians: mitigation USD 52.5 M (n=77), cross-cutting 39.5 M (n=131), adaptation 25.0 M (n=171) |
+| Simplified-approval (SAP) projects are much smaller than standard (PAP) ones | Median USD 10.0 M (n=69) against 39.6 M (n=310) |
+| Private-sector projects are larger than public-sector ones | Median USD 52.5 M (n=87) against 29.9 M (n=292) |
+| Africa has the largest regional total | USD 8.28 bn, ahead of Asia and the Pacific (6.14 bn), Latin America and the Caribbean (5.12 bn) and Eastern Europe, Central Asia and the Middle East (2.46 bn) |
+| Brazil and India lead on country-level financing | USD 1.05 bn and USD 1.04 bn, then Indonesia (0.63 bn) |
+| Financing does not differ clearly across board meetings | See the table below |
 
-Compares funded-activity financing across GCF regions to identify geographical patterns in the portfolio.
+These describe how approved financing is distributed. They are not evidence of climate outcomes, effectiveness or cause.
 
-"Geographical Distribution" (images/regional-distribution.png)
+## Statistical tests
 
-4. Top 10 Countries by Financing
+Kruskal-Wallis H-tests compare financing distributions across groups. p-values are adjusted for the four tests together with the Holm method.
 
-Highlights the ten countries with the highest recorded funded-activity financing in the country-level dataset.
+| Comparison | Groups | H | p-value | Effect size (epsilon-squared) | Holm-adjusted p |
+|---|---|---|---|---|---|
+| Climate theme | 3 | 49.5 | 1.8e-11 | 0.13 | 5.4e-11 |
+| Modality (PAP vs SAP) | 2 | 110.6 | 7.1e-26 | 0.29 | 2.8e-25 |
+| Sector (public vs private) | 2 | 23.1 | 1.5e-06 | 0.06 | 3.1e-06 |
+| Board meeting (approval cohort) | 33 | 43.5 | 0.085 | 0.03 | 0.085 |
 
-"Top 10 Countries by Financing" (images/top-10-countries.png)
+How to read this:
 
-📁 Dataset
+- A small p-value says at least one group differs, not which one. Pairwise comparisons are listed under future work.
+- Epsilon-squared shows how large the difference is. As a rough guide, 0.01 is small, 0.06 medium and 0.14 large. Modality has a large effect, theme a moderate-to-large one, sector a medium one.
+- With two groups, Kruskal-Wallis gives the same answer as a Mann-Whitney test.
+- `bm` in the GCF data is the **board meeting** at which a project was approved (B.11 to B.46), not a business-model category. Four of the 33 board-meeting groups have fewer than 5 projects, so that result needs caution.
+- Statistical significance does not establish cause or practical importance.
 
-The project uses publicly available exports from the Green Climate Fund Open Data Library.
+## Limitations
 
-Datasets used:
+- Approved financing is not disbursement. The public exports contain no project-level disbursement or dates.
+- Financing alone says nothing about emissions reduced, adaptation achieved or value for money.
+- Group differences are descriptive. Themes, modalities, sectors and regions differ in many ways at once, so none of these differences can be read as an effect.
+- The `Project Size` label in the export does not follow GCF-financing bands for about 43% of projects, so it is not used as a measure.
+- Data reflects the portfolio on the download date and will change.
 
-- Funded projects
-- Accredited entities
-- Countries
-- Readiness activities
+## Run it locally
 
-The main portfolio analysis focuses on funded projects and country-level financing data. The readiness dataset is treated separately because it represents a different programme activity.
-
-Data source: "Green Climate Fund Open Data Library" (https://data.greenclimate.fund/)
-
-🛠️ Tools and Technologies
-
-Category| Tools
-Programming| Python
-Data manipulation| Pandas, NumPy
-Data visualisation| Matplotlib, Seaborn, Plotly
-Statistical analysis| SciPy
-Interactive dashboard| Streamlit
-Development| VS Code, Jupyter Notebook
-Version control| Git, GitHub
-
-⚙️ Data Analysis Workflow
-
-1. Data loading and initial inspection.
-2. Data cleaning and column standardisation.
-3. Missing-value and duplicate-record assessment.
-4. Exploratory data analysis.
-5. Financing distribution analysis.
-6. Comparative analysis by climate theme, business model category and modality.
-7. Country-level and regional analysis.
-8. Kruskal–Wallis statistical testing.
-9. Interactive dashboard development.
-
-🔍 Key Findings
-
-The current project analysis covers 379 funded activities.
-
-- Total recorded funded-activity financing is approximately 22.00 billion in the source dataset's reported units.
-- Financing is positively skewed, with the mean exceeding the median.
-- Adaptation, cross-cutting and mitigation activities exhibit different financing distributions.
-- The Kruskal–Wallis test indicates statistically significant differences across climate themes and funding modalities.
-- The business model category comparison does not show statistically significant differences at the 5% significance level.
-- Africa has the largest regional financing total in the country-level analysis.
-- Brazil and India are among the countries with the highest recorded financing.
-
-These findings describe portfolio financing patterns. They should not be interpreted as evidence of climate outcomes, project effectiveness or causal relationships.
-
-📈 Statistical Methods
-
-The Kruskal–Wallis H-test is used to compare financing distributions across independent groups.
-
-- A p-value below 0.05 is interpreted as evidence that at least one group distribution differs.
-- The test does not identify which specific groups differ.
-- Pairwise post-hoc testing would be required for further group comparisons.
-- Statistical significance does not establish causation or practical importance.
-
-🚀 Running the Project Locally
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/swarnimasingh889-create/gcf-portfolio-explorer.git
 cd gcf-portfolio-explorer
-
-2. Create a virtual environment
-
 python -m venv .venv
+```
 
-3. Activate the environment
+Activate the environment:
 
-Windows PowerShell:
+- Windows PowerShell: `.venv\Scripts\Activate.ps1`
+- macOS or Linux: `source .venv/bin/activate`
 
-.venv\Scripts\Activate.ps1
+Run only the dashboard (uses the cleaned data already in the repo):
 
-4. Install dependencies
-
+```bash
 pip install -r requirements.txt
-
-5. Launch the dashboard
-
 streamlit run dashboard/app.py
+```
 
-The dashboard will open in your browser, usually at "http://localhost:8501".
+Reproduce the full analysis from the raw exports:
 
-📂 Project Structure
+```bash
+pip install -r requirements-dev.txt
+python src/clean_data.py
+python src/comparative_analysis.py
+```
 
+Put the four Excel exports in `data/raw/`, either named `gcf_projects.xlsx`, `gcf_entities.xlsx`, `gcf_countries.xlsx` and `gcf_readiness.xlsx`, or with their original `ODL-Export-<name>-<number>.xlsx` names. The cleaning script stops with a clear error if a file is missing. The dashboard opens at <http://localhost:8501>.
+
+## Project structure
+
+```
 gcf-portfolio-explorer/
-│
 ├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── dashboard/
-│   └── app.py
-│
-├── images/
-│   ├── portfolio-overview.png
-│   ├── climate-theme-analysis.png
-│   ├── regional-distribution.png
-│   └── top-10-countries.png
-│
-├── notebooks/
-│
-├── reports/
-│
-├── src/
-│   ├── clean_data.py
-│   ├── eda.py
-│   ├── comparative_analysis.py
-│   ├── country_analysis.py
-│   ├── regional_analysis.py
-│   └── portfolio_summary.py
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+│   ├── raw/              original exports from the Open Data Library
+│   └── processed/        cleaned tables (projects, entities, countries, readiness)
+├── dashboard/app.py      Streamlit dashboard
+├── images/               dashboard screenshots
+├── notebooks/            exploration notebooks
+├── reports/              cleaning and test outputs (summary, missing values,
+│                         reconciliation, group tables, boxplots, test results)
+├── src/                  cleaning, EDA, comparative, country, regional and summary scripts
+├── requirements.txt      dashboard dependencies
+├── requirements-dev.txt  extra packages for cleaning, analysis and notebooks
+└── README.md
+```
 
-⚠️ Limitations
+## Future work
 
-- The analysis reflects publicly available data at the time of collection.
-- Recorded financing should not automatically be interpreted as actual disbursement.
-- Financing amounts alone do not measure emissions reductions, adaptation outcomes or project effectiveness.
-- Differences between groups do not establish causal relationships.
-- Project-level outcome data and evaluation evidence would be required to assess climate impact.
+- Pairwise post-hoc comparisons (for example Dunn's test) with multiple-comparison adjustment.
+- Compare Direct Access Entities with other entities, and track how the portfolio changes across board meetings.
+- Analyse readiness-grant progress by approval cohort, comparing grants of similar age.
+- Extract structured fields from public GCF evaluation documents and report extraction accuracy against hand-labelled examples.
+- Make the regional view respond to the dashboard filters, and deploy the dashboard online.
 
-🔮 Future Improvements
+## Author
 
-- Incorporate reliable project-level climate outcome indicators.
-- Add pairwise post-hoc statistical comparisons.
-- Explore relationships between financing and project characteristics.
-- Extract structured information from publicly available project evaluation documents.
-- Improve dashboard interactivity and deploy the application online.
-
-👩‍💻 Author
-
-Developed as an independent data analytics portfolio project focused on climate finance, statistical analysis, data visualisation and evidence-based decision-making.
-
-GitHub Repository: "gcf-portfolio-explorer" (https://github.com/swarnimasingh889-create/gcf-portfolio-explorer)
+**Swarnima Singh**, MSc Data Science. Interested in applied machine learning and data analysis for climate and geospatial problems.
+GitHub: [swarnimasingh889-create](https://github.com/swarnimasingh889-create)

@@ -341,7 +341,7 @@ def perform_kruskal_test(data, column):
 
 comparisons = {
     "Climate Theme": "theme",
-    "BM Category": "bm",
+    "Board meeting (approval cohort)": "bm",
     "Modality": "modality"
 }
 
