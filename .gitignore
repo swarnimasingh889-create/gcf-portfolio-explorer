@@ -15,4 +15,4 @@ data/processed/*
 
 # Raw data
 data/raw/*
-!data/raw/.gitkeep
+!data/raw/.gitkeep.vscode/
