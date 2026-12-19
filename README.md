@@ -76,7 +76,7 @@ Data manipulation| Pandas, NumPy
 Data visualisation| Matplotlib, Seaborn, Plotly
 Statistical analysis| SciPy
 Interactive dashboard| Streamlit
-Development| VS Code
+Development| VS Code, Jupyter Notebook
 Version control| Git, GitHub
 
 ⚙️ Data Analysis Workflow
@@ -97,4 +97,101 @@ The current project analysis covers 379 funded activities.
 
 - Total recorded funded-activity financing is approximately 22.00 billion in the source dataset's reported units.
 - Financing is positively skewed, with the mean exceeding the median.
-- Adaptation, cross-cutting and mitigation activities exhibit different financing
+- Adaptation, cross-cutting and mitigation activities exhibit different financing distributions.
+- The Kruskal–Wallis test indicates statistically significant differences across climate themes and funding modalities.
+- The business model category comparison does not show statistically significant differences at the 5% significance level.
+- Africa has the largest regional financing total in the country-level analysis.
+- Brazil and India are among the countries with the highest recorded financing.
+
+These findings describe portfolio financing patterns. They should not be interpreted as evidence of climate outcomes, project effectiveness or causal relationships.
+
+📈 Statistical Methods
+
+The Kruskal–Wallis H-test is used to compare financing distributions across independent groups.
+
+- A p-value below 0.05 is interpreted as evidence that at least one group distribution differs.
+- The test does not identify which specific groups differ.
+- Pairwise post-hoc testing would be required for further group comparisons.
+- Statistical significance does not establish causation or practical importance.
+
+🚀 Running the Project Locally
+
+1. Clone the repository
+
+git clone https://github.com/swarnimasingh889-create/gcf-portfolio-explorer.git
+cd gcf-portfolio-explorer
+
+2. Create a virtual environment
+
+python -m venv .venv
+
+3. Activate the environment
+
+Windows PowerShell:
+
+.venv\Scripts\Activate.ps1
+
+4. Install dependencies
+
+pip install -r requirements.txt
+
+5. Launch the dashboard
+
+streamlit run dashboard/app.py
+
+The dashboard will open in your browser, usually at "http://localhost:8501".
+
+📂 Project Structure
+
+gcf-portfolio-explorer/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── dashboard/
+│   └── app.py
+│
+├── images/
+│   ├── portfolio-overview.png
+│   ├── climate-theme-analysis.png
+│   ├── regional-distribution.png
+│   └── top-10-countries.png
+│
+├── notebooks/
+│
+├── reports/
+│
+├── src/
+│   ├── clean_data.py
+│   ├── eda.py
+│   ├── comparative_analysis.py
+│   ├── country_analysis.py
+│   ├── regional_analysis.py
+│   └── portfolio_summary.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+⚠️ Limitations
+
+- The analysis reflects publicly available data at the time of collection.
+- Recorded financing should not automatically be interpreted as actual disbursement.
+- Financing amounts alone do not measure emissions reductions, adaptation outcomes or project effectiveness.
+- Differences between groups do not establish causal relationships.
+- Project-level outcome data and evaluation evidence would be required to assess climate impact.
+
+🔮 Future Improvements
+
+- Incorporate reliable project-level climate outcome indicators.
+- Add pairwise post-hoc statistical comparisons.
+- Explore relationships between financing and project characteristics.
+- Extract structured information from publicly available project evaluation documents.
+- Improve dashboard interactivity and deploy the application online.
+
+👩‍💻 Author
+
+Developed as an independent data analytics portfolio project focused on climate finance, statistical analysis, data visualisation and evidence-based decision-making.
+
+GitHub Repository: "gcf-portfolio-explorer" (https://github.com/swarnimasingh889-create/gcf-portfolio-explorer)
