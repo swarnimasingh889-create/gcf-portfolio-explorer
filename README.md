@@ -9,7 +9,7 @@ An independent, reproducible analysis of the Green Climate Fund's (GCF) approved
 
 > **Scope note.** This is an independent analysis of public portfolio data. It is not an official GCF evaluation. It describes how *approved* financing is distributed. It does not measure climate impact, project effectiveness or disbursement.
 
-**Live dashboard:** [add link once deployed]
+**Live dashboard:** [gcf-portfolio-explorer on Streamlit](https://gcf-portfolio-explorer-ytneappmddghcwyespoxnny.streamlit.app/)
 
 ---
 
