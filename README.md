@@ -92,6 +92,10 @@ How to read this:
 - `bm` in the GCF data is the **board meeting** at which a project was approved (B.11 to B.46), not a business-model category. Four of the 33 board-meeting groups have fewer than 5 projects, so that result needs caution.
 - Statistical significance does not establish cause or practical importance.
 
+## Built with
+
+Python, pandas, SciPy and statsmodels for analysis; Matplotlib, Seaborn and Plotly for charts; Streamlit for the dashboard; Git and GitHub for version control.
+
 ## Limitations
 
 - Approved financing is not disbursement. The public exports contain no project-level disbursement or dates.
@@ -113,17 +117,16 @@ Activate the environment:
 - Windows PowerShell: `.venv\Scripts\Activate.ps1`
 - macOS or Linux: `source .venv/bin/activate`
 
-Run only the dashboard (uses the cleaned data already in the repo):
+Run the dashboard (uses the cleaned data already in the repo):
 
 ```bash
 pip install -r requirements.txt
 streamlit run dashboard/app.py
 ```
 
-Reproduce the full analysis from the raw exports:
+Reproduce the analysis from the raw exports:
 
 ```bash
-pip install -r requirements-dev.txt
 python src/clean_data.py
 python src/comparative_analysis.py
 ```
@@ -139,12 +142,10 @@ gcf-portfolio-explorer/
 │   └── processed/        cleaned tables (projects, entities, countries, readiness)
 ├── dashboard/app.py      Streamlit dashboard
 ├── images/               dashboard screenshots
-├── notebooks/            exploration notebooks
 ├── reports/              cleaning and test outputs (summary, missing values,
 │                         reconciliation, group tables, boxplots, test results)
 ├── src/                  cleaning, EDA, comparative, country, regional and summary scripts
-├── requirements.txt      dashboard dependencies
-├── requirements-dev.txt  extra packages for cleaning, analysis and notebooks
+├── requirements.txt      Python dependencies
 └── README.md
 ```
 
