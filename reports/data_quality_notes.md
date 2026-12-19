@@ -13,4 +13,4 @@ until the meaning and source of missing values are better understood.
 
 Limitation:
 The association between project status and missing Activity
-does not establish the reason for missingness.
+does not establish the reason for missingness.  

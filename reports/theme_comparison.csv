@@ -1,4 +1,4 @@
-theme,project_count,total_financing,mean_financing,median_financing,standard_deviation
+theme,project_count,total_usd,mean_usd,median_usd,std_usd
 Mitigation,77,6062367880.56,78732050.39688312,52500000.0,71966751.43530521
 Cross-cutting,131,9674293167.25,73849566.16221374,39500000.0,73816650.06920354
 Adaptation,171,6267514898.88,36652133.911578946,25000000.0,41860841.09654494

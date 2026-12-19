@@ -1,5 +1,5 @@
-dataset,original_rows,rows_after_cleaning,exact_duplicates_removed,columns,remaining_missing_values
-projects,379,379,0,11,0
-entities,193,193,0,11,142
-countries,155,155,0,9,0
-readiness,937,934,3,12,434
+dataset,source_file,original_rows,rows_after_cleaning,exact_duplicates_removed,exact_duplicate_rows_found,columns,remaining_missing_values
+projects,gcf_projects.xlsx,379,379,0,0,11,0
+entities,gcf_entities.xlsx,193,193,0,0,11,142
+countries,gcf_countries.xlsx,155,155,0,0,9,0
+readiness,gcf_readiness.xlsx,937,937,0,3,13,434

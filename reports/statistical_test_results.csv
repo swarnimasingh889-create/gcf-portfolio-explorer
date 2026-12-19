@@ -1,4 +1,5 @@
-comparison,test,statistic,p_value,groups_tested
-theme,Kruskal-Wallis,49.47668926275423,1.8041532922427147e-11,3
-sector_or_bm,Kruskal-Wallis,43.48204478406777,0.08477087006844637,33
-modality,Kruskal-Wallis,110.63978151673778,7.096117311755475e-26,2
+comparison,grouping_column,n_projects,groups_tested,smallest_group,groups_with_fewer_than_5,test,statistic,H,p_value,epsilon_squared,note,holm_adjusted_p,significant_at_5pct_after_holm
+theme,theme,379,3,77,0,Kruskal-Wallis,49.47668926275423,49.47668926275423,1.8041532922427147e-11,0.12626779059243146,,5.412459876728144e-11,True
+modality,modality,379,2,69,0,Kruskal-Wallis,110.63978151673778,110.63978151673778,7.096117311755475e-26,0.29082170163590926,Two groups: equivalent to a Mann-Whitney test.,2.83844692470219e-25,True
+sector,sector,379,2,87,0,Kruskal-Wallis,23.10958274453965,23.10958274453965,1.5302614635307642e-06,0.05864610807570199,Two groups: equivalent to a Mann-Whitney test.,3.0605229270615285e-06,True
+board_meeting,bm,379,33,2,4,Kruskal-Wallis,43.48204478406777,43.48204478406777,0.08477087006844637,0.03318510053198777,Some groups have fewer than 5 projects; interpret with caution.,0.08477087006844637,False

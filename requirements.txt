@@ -9,4 +9,4 @@ plotly
 streamlit
 jupyter
 ipykernel
-scikit-learn
+scikit-learn  
